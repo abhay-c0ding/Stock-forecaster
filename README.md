@@ -32,16 +32,28 @@ The engine evaluates buy/sell/hold decisions step-by-step, producing an **equity
 
 ##  Example Usage
 
-In your Colab notebook:
+## 🧮 Example Usage
+
+You can interactively set your **ticker**, **forecast horizon**, and analyze the **results**:
 
 ```python
-# Import + run
-backtest_strategy(
-    "AAPL",
+# 🔹 Step 1: Choose your stock and forecast length
+ticker = input("Enter stock ticker (e.g., AAPL, TSLA, NVDA): ").upper()
+horizon = int(input("Enter forecast horizon in days (e.g., 3, 5, 10): "))
+
+# 🔹 Step 2: Run the backtest
+trade_log, equity_curve = backtest_strategy(
+    ticker,
     start_date="2021-01-01",
-    horizon=5,
-    fast_mode=True,      # EMA-only forecast for speed
+    horizon=horizon,
+    fast_mode=True,      # use EMA-only for faster execution
     stride=5,            # evaluate every 5th bar
-    use_sentiment=False, # disable for faster runs
-    last_n_bars=1000     # limit dataset size
+    use_sentiment=False, # disable sentiment for speed
+    last_n_bars=1000     # limit dataset to ~4 years
 )
+
+# 🔹 Step 3: View results
+# Automatically displays:
+# - Equity curve graph (strategy vs buy & hold)
+# - Scorecard with Total Return, Sharpe Ratio, Max Drawdown
+# - Trade log of BUY / SELL events
